@@ -1,3 +1,17 @@
+// protect dashboard
+
+if(window.location.pathname.includes("dashboard.html")){
+
+ const email = localStorage.getItem("email");
+
+ if(!email){
+
+  window.location.href = "/login.html";
+
+ }
+
+}
+
 require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
@@ -22,8 +36,16 @@ app.use("/api/auth", authRoutes);
 app.use("/api/notes", notesRoutes);
 
 app.get("/", (req,res)=>{
-    res.send("Notes Website Backend Running");
+    res.redirect("/login.html");
 });
+function logout(){
+
+ localStorage.removeItem("email");
+ localStorage.removeItem("role");
+
+ window.location.href = "/login.html";
+
+}
 
 const PORT = process.env.PORT || 5000;
 
